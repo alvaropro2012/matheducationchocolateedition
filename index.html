@@ -5,23 +5,39 @@
   <title>Odio el chocolate</title>
   <style>
     body { margin: 0; background: #000; display: flex; flex-direction: column; justify-content: center; align-items: center; height: 100vh; overflow: hidden; font-family: Arial, sans-serif; }
-    canvas { width: min(95vw, calc(90vh * (16 / 9))); height: auto; aspect-ratio: 16 / 9; background: #231F20; display: block; }
-    #credito-port { margin-top: 8px; font-size: 14px; color: #aaa; }
+    canvas { width: min(95vw, calc(88vh * (16 / 9))); height: auto; aspect-ratio: 16 / 9; background: #231F20; display: block; }
+    #barra-inferior { width: min(95vw, calc(88vh * (16 / 9))); display: flex; justify-content: space-between; align-items: center; margin-top: 10px; color: #aaa; font-size: 14px; }
     #credito-port span { color: #fff; font-weight: bold; }
+    #btn-fullscreen { background: #222; color: #fff; border: 1px solid #555; padding: 6px 14px; border-radius: 6px; cursor: pointer; font-size: 13px; transition: background 0.2s; }
+    #btn-fullscreen:hover { background: #444; }
   </style>
 </head>
 <body>
   <canvas id="unity-canvas"></canvas>
-  <div id="credito-port">Port WebGL por <span>alvaropro2012</span></div>
+  <div id="barra-inferior">
+    <div id="credito-port">Port WebGL por <span>alvaropro2012</span> • Asistencia técnica por <span>Modo IA de Google</span></div>
+    <button id="btn-fullscreen" onclick="activarPantallaCompleta()">⛶ Pantalla completa</button>
+  </div>
 
   <script src="Build/web.loader.js"></script>
   <script>
+    var unityInstanceRef = null;
     createUnityInstance(document.querySelector("#unity-canvas"), {
       dataUrl: "Build/web.data",
       frameworkUrl: "Build/web.framework.js",
       codeUrl: "Build/web.wasm",
       streamingAssetsUrl: "StreamingAssets"
+    }).then((unityInstance) => {
+      unityInstanceRef = unityInstance;
     });
+
+    function activarPantallaCompleta() {
+      if (unityInstanceRef) {
+        unityInstanceRef.SetFullscreen(1);
+      } else {
+        document.querySelector("#unity-canvas").requestFullscreen();
+      }
+    }
   </script>
 </body>
 </html>
