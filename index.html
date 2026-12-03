@@ -4,12 +4,16 @@
   <meta charset="utf-8">
   <title>Odio el chocolate</title>
   <style>
-    body { margin: 0; background: #000; display: flex; justify-content: center; align-items: center; height: 100vh; }
-    canvas { width: 960px; height: 600px; background: #231F20; }
+    body { margin: 0; background: #000; display: flex; flex-direction: column; justify-content: center; align-items: center; height: 100vh; overflow: hidden; font-family: Arial, sans-serif; }
+    canvas { width: min(95vw, calc(90vh * (16 / 9))); height: auto; aspect-ratio: 16 / 9; background: #231F20; display: block; }
+    #credito-port { margin-top: 8px; font-size: 14px; color: #aaa; }
+    #credito-port span { color: #fff; font-weight: bold; }
   </style>
 </head>
 <body>
   <canvas id="unity-canvas"></canvas>
+  <div id="credito-port">Port WebGL por <span>alvaropro2012</span></div>
+
   <script src="Build/web.loader.js"></script>
   <script>
     createUnityInstance(document.querySelector("#unity-canvas"), {
